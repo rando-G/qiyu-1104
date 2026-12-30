@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>栖隅 QIYU · 翠微里 3号楼 1104室 精选房源</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-stage="0">
+  <!-- Full-screen atmospheric overlays (grain, vignette, breath, peripheral eyes, micro-glitch) -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div id="vignette-overlay" aria-hidden="true"></div>
+  <div id="grain-overlay" aria-hidden="true"></div>
+  <div id="subliminal-flash" aria-hidden="true">
+    <span id="subliminal-text">不要回头</span>
+  </div>
+
+  <!-- Subtle audio invitation banner (disguised as architectural room ambience) -->
+  <div id="ambience-bar" class="ambience-bar">
+    <div class="ambience-bar-inner">
+      <span class="ambience-dot"></span>
+      <span id="ambience-bar-text">实景声场已就绪 · 建议开启环境音以感受 1104 室午后采光与静谧隔音效果</span>
+      <button id="enable-audio-btn" class="ambience-btn" type="button">开启实景环境音</button>
+      <button id="dismiss-audio-btn" class="ambience-close" type="button" aria-label="关闭提示">×</button>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="24" height="24" stroke="currentColor" stroke-width="1.5" />
+          <path d="M4 16H18V28" stroke="currentColor" stroke-width="1.5" />
+          <rect id="brand-secret-room" x="18" y="4" width="10" height="12" fill="currentColor" fill-opacity="0.06" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name" data-orig="栖隅" data-s2="栖隅" data-s3="栖 隅" data-s4="出不去">栖隅</span>
+          <span class="brand-sub" data-orig="QIYU LIVING · 甄选长租" data-s2="QIYU · 翠微里 1104" data-s3="UNIT 1104 · 封闭档案" data-s4="不要离开屏幕">QIYU LIVING · 甄选长租</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#gallery" class="nav-link" data-orig="实景相册" data-s2="实景相册" data-s3="镜中实景" data-s4="它在里面">实景相册</a>
+        <a href="#overview" class="nav-link" data-orig="房源概览" data-s2="房源概览" data-s3="异常记录" data-s4="门已反锁">房源概览</a>
+        <a href="#floorplan" class="nav-link" data-orig="空间户型" data-s2="空间户型" data-s3="未登记隔层" data-s4="它在移动">空间户型</a>
+        <a href="#reviews" class="nav-link" data-orig="租客印记" data-s2="租客印记" data-s3="失联住户" data-s4="救救我们">租客印记</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="live-pill" id="live-viewer-pill" title="实时访客状态">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="live-viewer-text">1 位访客正在浏览</span>
+        </div>
+        <button id="audio-toggle" class="icon-btn" type="button" aria-label="切换环境音" title="开启/关闭实景环境音">
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span class="sound-label" id="sound-label">静音</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-container">
+    <!-- Breadcrumb & Listing ID -->
+    <div class="breadcrumb-row">
+      <div class="breadcrumb">
+        <span>首页</span>
+        <span class="sep">/</span>
+        <span>城西静安板块</span>
+        <span class="sep">/</span>
+        <span id="bc-community">翠微里社区</span>
+        <span class="sep">/</span>
+        <span class="current" id="bc-unit">3号楼 1104室</span>
+      </div>
+      <div class="listing-meta">
+        <span class="meta-code" id="listing-code">房源编号：QY-2026-1104</span>
+        <span class="meta-sep">·</span>
+        <span id="listing-updated">今日核验在租</span>
+      </div>
+    </div>
+
+    <!-- Hero Title Row -->
+    <section class="hero-header">
+      <div class="hero-title-group">
+        <div class="badge-row">
+          <span class="tag tag-primary" id="tag-verified">栖隅严选 · 实景核验</span>
+          <span class="tag" id="tag-sun" data-orig="正南全明" data-s2="午后微阴" data-s3="请勿开窗">正南全明</span>
+          <span class="tag" id="tag-ready" data-orig="随时入住" data-s2="随时入住" data-s3="已经入住">随时入住</span>
+          <span class="tag" id="tag-owner" data-orig="房东直租" data-s2="房东直租" data-s3="原住户未搬离">房东直租</span>
+        </div>
+        <h1 class="listing-title" id="listing-title">翠微里 3号楼 1104室 · 午后光影侘寂两居</h1>
+        <p class="listing-subtitle" id="listing-subtitle">
+          静安西路 408 弄 · 距地铁 8 号线步行 6 分钟 · 独立落地窗与定制实木收纳
+        </p>
+      </div>
+      <div class="hero-quick-actions">
+        <button id="fav-btn" class="ghost-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="fav-text">收藏房源</span>
+        </button>
+        <button id="share-btn" class="ghost-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span id="share-text">分享链接</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hero Interactive Gallery -->
+    <section id="gallery" class="gallery-section">
+      <div class="gallery-stage" id="gallery-stage">
+        <!-- Layered Photo Viewport -->
+        <div class="photo-viewport" id="photo-viewport">
+          <img id="photo-normal" class="room-photo photo-base" src="assets/living-normal.jpg" alt="1104室实景照片" />
+          <img id="photo-creepy" class="room-photo photo-overlay" src="assets/living-creepy.jpg" alt="" aria-hidden="true" />
+
+          <!-- Live CCTV Canvas (visible on tab 4: 门禁监控) -->
+          <canvas id="cctv-canvas" class="cctv-canvas" width="1280" height="720"></canvas>
+
+          <!-- Subtle Epilogue Permanent Anomaly on Mirror -->
+          <div id="epilogue-mirror-mark" class="epilogue-mirror-mark" aria-hidden="true"></div>
+
+          <!-- Interactive Hotspot Inspection Marker -->
+          <button id="photo-hotspot" class="photo-hotspot" type="button" aria-label="检视异常细节">
+            <span class="hotspot-ring"></span>
+            <span class="hotspot-label" id="hotspot-label">查看细节</span>
+          </button>
+
+          <!-- Photo Top HUD -->
+          <div class="photo-hud-top">
+            <span class="photo-badge" id="photo-badge">实景拍摄 · 客厅</span>
+            <span class="photo-timestamp" id="photo-timestamp">2026-12-28 15:10 · 自然光</span>
+          </div>
+
+          <!-- Photo Caption / Inspection Bar -->
+          <div class="photo-hud-bottom">
+            <p class="photo-caption" id="photo-caption">
+              午后阳光斜射进米色亚麻沙发与原木地板，左侧定制全身镜可延展空间纵深感。
+            </p>
+            <div class="photo-counter" id="photo-counter">01 / 03</div>
+          </div>
+        </div>
+
+        <!-- Gallery Room Tabs -->
+        <div class="gallery-thumbs" role="tablist" aria-label="房间视角">
+          <button class="thumb-btn active" data-room="living" role="tab" aria-selected="true" type="button">
+            <div class="thumb-img-wrap">
+              <img src="assets/living-normal.jpg" alt="客厅缩略图" id="thumb-img-living" />
+            </div>
+            <div class="thumb-info">
+              <span class="thumb-num">01</span>
+              <span class="thumb-name" id="thumb-name-living">阳光客厅</span>
+              <span class="thumb-meta" id="thumb-meta-living">24.5㎡ · 南向</span>
+            </div>
+          </button>
+
+          <button class="thumb-btn" data-room="bedroom" role="tab" aria-selected="false" type="button">
+            <div class="thumb-img-wrap">
+              <img src="assets/bedroom-normal.jpg" alt="主卧缩略图" id="thumb-img-bedroom" />
+            </div>
+            <div class="thumb-info">
+              <span class="thumb-num">02</span>
+              <span class="thumb-name" id="thumb-name-bedroom">静谧主卧</span>
+              <span class="thumb-meta" id="thumb-meta-bedroom">16.8㎡ · 定制衣柜</span>
+            </div>
+          </button>
+
+          <button class="thumb-btn" data-room="hallway" role="tab" aria-selected="false" type="button">
+            <div class="thumb-img-wrap">
+              <img src="assets/hallway-normal.jpg" alt="玄关缩略图" id="thumb-img-hallway" />
+            </div>
+            <div class="thumb-info">
+              <span class="thumb-num">03</span>
+              <span class="thumb-name" id="thumb-name-hallway">入户玄关</span>
+              <span class="thumb-meta" id="thumb-meta-hallway">5.4㎡ · 感应灯带</span>
+            </div>
+          </button>
+
+          <!-- 4th Tab: Hidden at Stage 0, quietly unlocks at Stage 2 -->
+          <button class="thumb-btn thumb-cctv hidden-tab" id="tab-cctv" data-room="cctv" role="tab" aria-selected="false" type="button">
+            <div class="thumb-img-wrap cctv-thumb-preview">
+              <span class="rec-badge">● LIVE</span>
+              <span class="cctv-mini-code">CAM-11F</span>
+            </div>
+            <div class="thumb-info">
+              <span class="thumb-num">04</span>
+              <span class="thumb-name" id="thumb-name-cctv">11楼走廊监控</span>
+              <span class="thumb-meta" id="thumb-meta-cctv">门外实时画面</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Content -->
+    <div class="content-grid">
+      <!-- Left Column: Editorial Details, Floorplan, Amenities, Reviews -->
+      <div class="main-column">
+        <!-- Core Specs -->
+        <section id="overview" class="card-section specs-section">
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">建筑面积</span>
+              <strong class="spec-value peripheral-word" id="spec-area"
+                data-orig="68.4 ㎡"
+                data-s1="68.4 ㎡"
+                data-s2="68.4 ㎡ (+4.7?)"
+                data-s3="无法测量">68.4 ㎡</strong>
+              <span class="spec-note" id="spec-area-note">实测套内 59.1 ㎡</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">房间户型</span>
+              <strong class="spec-value peripheral-word" id="spec-layout"
+                data-orig="2室 1厅 1卫"
+                data-s1="2室 1厅 1卫（含1暗间）"
+                data-s2="2室 1厅 1卫 1隔层"
+                data-s3="它也在里面">2室 1厅 1卫</strong>
+              <span class="spec-note" id="spec-layout-note">方正南北通透</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">所在楼层</span>
+              <strong class="spec-value peripheral-word" id="spec-floor"
+                data-orig="11 / 18 层"
+                data-s1="11 / 18 层"
+                data-s2="11 / 11 层"
+                data-s3="电梯已停运">11 / 18 层</strong>
+              <span class="spec-note" id="spec-floor-note">两梯两户 · 静音电梯</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">朝向采光</span>
+              <strong class="spec-value peripheral-word" id="spec-orient"
+                data-orig="正南 · 全明"
+                data-s1="正南 · 午后偏暗"
+                data-s2="背阴 · 勿拉窗帘"
+                data-s3="外面没有天亮">正南 · 全明</strong>
+              <span class="spec-note" id="spec-orient-note">无遮挡花园视野</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Editorial Description (Peripheral Mutation Engine) -->
+        <section class="card-section narrative-section">
+          <div class="section-head">
+            <h2 class="section-title" id="desc-title">房源叙事</h2>
+            <span class="section-sub" id="desc-sub">由栖隅空间策展人实地采写</span>
+          </div>
+          <div class="editorial-copy" id="editorial-copy">
+            <p>
+              推开 1104 室的防盗门，首先映入眼帘的是通透的浅色橡木长廊。全屋采用低饱和度米白艺术漆与天然亚麻织物，
+              <span class="mutable-phrase"
+                data-orig="午后三点的光线会穿过白纱帘，在客厅地板上投下安静舒缓的阴影"
+                data-s1="午后三点的光线会穿过白纱帘，在客厅地板上投下两道安静的阴影"
+                data-s2="午后三点之后，请不要独自站在客厅落地镜前超过三十秒"
+                data-s3="它就站在客厅落地镜里的沙发后面，从你打开这个网页的那一秒起就没有动过">午后三点的光线会穿过白纱帘，在客厅地板上投下安静舒缓的阴影</span>。
+            </p>
+            <p>
+              主卧配备整面定制通顶衣柜，隐藏式无拉手设计让墙面如画布般克制洁净。
+              <span class="mutable-phrase"
+                data-orig="双层中空断桥铝窗带来极佳的静谧性，夜晚几乎听不到外界任何车流声响"
+                data-s1="双层中空断桥铝窗带来极佳的静谧性，夜晚除了墙体内部偶尔的轻响外十分安静"
+                data-s2="整面衣柜的背板紧贴着封闭管道井，如果您在凌晨听见木板后有指甲刮擦声，请保持平躺不要起身"
+                data-s3="衣柜门已经开了一条缝。别放大主卧的照片，它在缝里看着你">双层中空断桥铝窗带来极佳的静谧性，夜晚几乎听不到外界任何车流声响</span>。
+            </p>
+            <p>
+              房东林女士常年旅居海外，希望寻觅一位爱惜房屋、作息规律的长期住户。
+              <span class="mutable-phrase"
+                data-orig="屋内所有软装、实木家具与落地全身镜均保留使用，拎包即可开启从容的新生活"
+                data-s1="屋内落地全身镜与主卧衣柜均已固定，租赁期间请勿移动、拆除或用布遮盖"
+                data-s2="前三位签下一年租约的房客都非常喜欢这里，至今没有一位主动申请过退租"
+                data-s3="林女士早在 2021 年就去世了。刚刚一直在右侧回复你消息的人，在 1104 室里">屋内所有软装、实木家具与落地全身镜均保留使用，拎包即可开启从容的新生活</span>。
+            </p>
+          </div>
+        </section>
+
+        <!-- Interactive Architectural Floor Plan -->
+        <section id="floorplan" class="card-section floorplan-section">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="fp-title">空间户型与尺度</h2>
+              <span class="section-sub" id="fp-sub">点击房间区域查看详细尺寸与实测说明</span>
+            </div>
+            <span class="fp-scale" id="fp-scale">SCALE 1:100 · UNIT mm</span>
+          </div>
+
+          <div class="floorplan-wrapper">
+            <div class="floorplan-canvas-box">
+              <svg id="floorplan-svg" class="floorplan-svg" viewBox="0 0 640 420" role="img" aria-label="1104室户型图">
+                <!-- Blueprint subtle grid -->
+                <defs>
+                  <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.045" stroke-width="0.6" />
+                  </pattern>
+                  <pattern id="hatch-void" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="640" height="420" fill="url(#bp-grid)" />
+
+                <!-- Outer dimension lines -->
+                <g class="fp-dims" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8">
+                  <line x1="60" y1="30" x2="580" y2="30" />
+                  <line x1="60" y1="24" x2="60" y2="36" />
+                  <line x1="580" y1="24" x2="580" y2="36" />
+                  <text x="320" y="23" text-anchor="middle" class="dim-text" id="fp-dim-top">9,800 mm</text>
+
+                  <line x1="30" y1="54" x2="30" y2="366" />
+                  <line x1="24" y1="54" x2="36" y2="54" />
+                  <line x1="24" y1="366" x2="36" y2="366" />
+                  <text x="20" y="210" text-anchor="middle" transform="rotate(-90 20 210)" class="dim-text" id="fp-dim-left">6,980 mm</text>
+                </g>
+
+                <!-- ROOMS (Interactive SVG paths) -->
+                <!-- Living Room -->
+                <g class="fp-room" data-room-id="living">
+                  <rect x="60" y="54" width="250" height="226" class="room-fill" />
+                  <!-- Sofa outline -->
+                  <rect x="145" y="135" width="96" height="36" rx="2" class="furn" />
+                  <rect x="163" y="185" width="60" height="26" rx="2" class="furn" />
+                  <!-- Leaning Mirror on left wall -->
+                  <line x1="68" y1="120" x2="68" y2="188" class="mirror-line" id="fp-mirror-line" />
+                  <text x="185" y="102" text-anchor="middle" class="room-label">客厅</text>
+                  <text x="185" y="120" text-anchor="middle" class="room-area">24.5 ㎡</text>
+                </g>
+
+                <!-- Balcony -->
+                <g class="fp-room" data-room-id="balcony">
+                  <rect x="60" y="280" width="250" height="86" class="room-fill" />
+                  <line x1="60" y1="362" x2="310" y2="362" class="window-line" />
+                  <text x="185" y="324" text-anchor="middle" class="room-label">南向阳台</text>
+                  <text x="185" y="342" text-anchor="middle" class="room-area">4.7 ㎡</text>
+                </g>
+
+                <!-- Hallway / Entryway -->
+                <g class="fp-room" data-room-id="hallway">
+                  <rect x="310" y="54" width="92" height="156" class="room-fill" />
+                  <!-- Entry Door swing arc -->
+                  <path d="M 332 54 A 40 40 0 0 0 372 94 L 372 54" class="door-arc" />
+                  <text x="356" y="136" text-anchor="middle" class="room-label">入户玄关</text>
+                  <text x="356" y="154" text-anchor="middle" class="room-area" id="fp-hall-area">5.4 ㎡</text>
+                </g>
+
+                <!-- Bathroom -->
+                <g class="fp-room" data-room-id="bath">
+                  <rect x="310" y="210" width="92" height="156" class="room-fill" />
+                  <rect x="322" y="308" width="68" height="46" rx="2" class="furn" />
+                  <text x="356" y="272" text-anchor="middle" class="room-label">独立卫浴</text>
+                  <text x="356" y="290" text-anchor="middle" class="room-area">5.8 ㎡</text>
+                </g>
+
+                <!-- THE HIDDEN VOID / PIPE SHAFT (4.7㎡ anomaly sandwiched between bath/hall and master bedroom!) -->
+                <g class="fp-room fp-secret" id="fp-secret-room" data-room-id="void">
+                  <rect id="fp-void-rect" x="402" y="54" width="38" height="312" class="room-fill void-fill" fill="url(#hatch-void)" />
+                  <text x="421" y="205" text-anchor="middle" transform="rotate(-90 421 205)" class="room-label void-label" id="fp-void-label">封闭管道井</text>
+                  <!-- Hidden crack into bedroom closet (appears Stage 2+) -->
+                  <line id="fp-secret-crack" x1="440" y1="158" x2="440" y2="212" class="secret-crack" />
+                </g>
+
+                <!-- Master Bedroom -->
+                <g class="fp-room" data-room-id="bedroom">
+                  <rect x="440" y="54" width="140" height="202" class="room-fill" />
+                  <!-- Built-in Wardrobe against the secret shaft wall! -->
+                  <rect x="442" y="96" width="22" height="130" class="furn closet-furn" id="fp-closet-rect" />
+                  <!-- Bed outline -->
+                  <rect x="498" y="114" width="70" height="92" rx="2" class="furn" />
+                  <text x="515" y="92" text-anchor="middle" class="room-label">静谧主卧</text>
+                  <text x="515" y="232" text-anchor="middle" class="room-area">16.8 ㎡</text>
+                </g>
+
+                <!-- Secondary Bedroom / Study -->
+                <g class="fp-room" data-room-id="study">
+                  <rect x="440" y="256" width="140" height="110" class="room-fill" />
+                  <rect x="476" y="324" width="78" height="26" rx="1" class="furn" />
+                  <text x="510" y="302" text-anchor="middle" class="room-label">次卧 / 书房</text>
+                  <text x="510" y="318" text-anchor="middle" class="room-area">11.2 ㎡</text>
+                </g>
+
+                <!-- Structural Outer Walls -->
+                <rect x="60" y="54" width="520" height="312" fill="none" stroke="currentColor" stroke-width="3.2" />
+
+                <!-- Dynamic Presence Markers (Hidden in Stage 0, active Stage 2+) -->
+                <g id="fp-marker-you" class="fp-marker fp-marker-you" opacity="0">
+                  <circle cx="352" cy="76" r="5" />
+                  <text x="352" y="94" text-anchor="middle">你</text>
+                </g>
+                <g id="fp-marker-entity" class="fp-marker fp-marker-entity" opacity="0">
+                  <circle class="entity-pulse" cx="421" cy="184" r="10" />
+                  <circle class="entity-core" cx="421" cy="184" r="4.5" />
+                  <text id="fp-entity-text" x="421" y="168" text-anchor="middle">声源</text>
+                </g>
+
+                <!-- North Arrow -->
+                <g class="fp-north" transform="translate(598, 72)">
+                  <line x1="0" y1="22" x2="0" y2="0" stroke="currentColor" stroke-width="1.2" />
+                  <path d="M -4 7 L 0 0 L 4 7" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <text x="0" y="34" text-anchor="middle" class="dim-text">N</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Floorplan Inspector Side Card -->
+            <div class="fp-inspector" id="fp-inspector">
+              <span class="fp-insp-eyebrow" id="fp-insp-eyebrow">空间注释</span>
+              <h3 class="fp-insp-name" id="fp-insp-name">全屋实测总览</h3>
+              <p class="fp-insp-desc" id="fp-insp-desc">
+                点击左侧户型图中的任意区域，可查看房间实测尺寸、朝向与收纳规划。全屋动静分离，主卧与客厅互不干扰。
+              </p>
+              <div class="fp-insp-meta" id="fp-insp-meta">
+                <span>套内实用率：86.4%</span>
+                <span>层高：2.95 m</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Amenities Grid -->
+        <section class="card-section amenities-section">
+          <div class="section-head">
+            <h2 class="section-title" id="amen-title">居住配置与设施</h2>
+            <span class="section-sub" id="amen-sub">交付前均已完成深度保洁与设备巡检</span>
+          </div>
+          <div class="amenities-grid">
+            <div class="amenity-card" data-amen="lock">
+              <div class="amenity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </div>
+              <div>
+                <h4 class="amenity-name">智能指纹密码锁</h4>
+                <p class="amenity-desc" id="amen-lock-desc">支持临时访客密码与远程记录</p>
+              </div>
+            </div>
+            <div class="amenity-card" data-amen="mirror">
+              <div class="amenity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="12" height="18" rx="1"/><line x1="9" y1="7" x2="13" y2="11"/><line x1="9" y1="11" x2="11" y2="13"/></svg>
+              </div>
+              <div>
+                <h4 class="amenity-name">定制原木落地镜</h4>
+                <p class="amenity-desc" id="amen-mirror-desc">2.1m 高清水银防爆镜面</p>
+              </div>
+            </div>
+            <div class="amenity-card" data-amen="sound">
+              <div class="amenity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h2l3-7 4 14 3-7h6"/></svg>
+              </div>
+              <div>
+                <h4 class="amenity-name">全屋静音隔音</h4>
+                <p class="amenity-desc" id="amen-sound-desc">夜间环境噪音实测 ≤ 24dB</p>
+              </div>
+            </div>
+            <div class="amenity-card" data-amen="air">
+              <div class="amenity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              </div>
+              <div>
+                <h4 class="amenity-name">中央新风与地暖</h4>
+                <p class="amenity-desc" id="amen-air-desc">全年恒温 22℃，独立湿度控制</p>
+              </div>
+            </div>
+            <div class="amenity-card" data-amen="closet">
+              <div class="amenity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/></svg>
+              </div>
+              <div>
+                <h4 class="amenity-name">嵌入式通顶衣柜</h4>
+                <p class="amenity-desc" id="amen-closet-desc">3.6 米隐形按压门，超大储物</p>
+              </div>
+            </div>
+            <div class="amenity-card" data-amen="security">
+              <div class="amenity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h4 class="amenity-name">24 小时楼栋安保</h4>
+                <p class="amenity-desc" id="amen-sec-desc">11 层梯控刷卡，猫眼广角防窥</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Maintenance Accordion (Normal at first, terrifying records emerge later) -->
+          <details class="maintenance-log" id="maintenance-log">
+            <summary id="maintenance-summary">查看近三年物业巡检与水电抄表记录 (3条)</summary>
+            <div class="log-table" id="log-table">
+              <div class="log-row">
+                <span class="log-date">2024.08.19</span>
+                <span class="log-item" id="log-1">更换玄关感应灯带，测试门禁通话正常。</span>
+                <span class="log-status">已归档</span>
+              </div>
+              <div class="log-row">
+                <span class="log-date">2025.03.11</span>
+                <span class="log-item" id="log-2">核查 1104 室冷热水表与燃气表，读数正常。</span>
+                <span class="log-status">已归档</span>
+              </div>
+              <div class="log-row">
+                <span class="log-date">2025.11.24</span>
+                <span class="log-item" id="log-3">保洁入户进行退租前深度养护与通风。</span>
+                <span class="log-status" id="log-3-status">已归档</span>
+              </div>
+              <div class="log-row log-redacted hidden-row" id="log-secret-row">
+                <span class="log-date">2025.12.02</span>
+                <span class="log-item">【物业内部备忘 · 勿公示】1104室主卧衣柜背板外侧发现 <span class="redacted">████████</span>，夜间水表持续微量走字但室内无人。请后续管家带看时勿在 17:00 后停留，勿核对房东电话。</span>
+                <span class="log-status status-alert">封存</span>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Tenant Reviews & Disappearance Ledger -->
+        <section id="reviews" class="card-section reviews-section">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="rev-title">历史租客印记</h2>
+              <span class="section-sub" id="rev-sub">实名签约住户真实居住反馈 · 综合评分 4.9 / 5.0</span>
+            </div>
+            <div class="rating-pill" id="rating-pill">★ 4.9</div>
+          </div>
+
+          <div class="reviews-list" id="reviews-list">
+            <!-- Review 1 -->
+            <article class="review-card" id="review-1">
+              <div class="review-head">
+                <div class="reviewer-avatar">周</div>
+                <div class="reviewer-info">
+                  <div class="reviewer-name">周明月 <span class="stay-badge" id="stay-1">2023.04 入住 · 已退租</span></div>
+                  <div class="reviewer-meta">独立设计师 · 长租一年</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-body" id="rev-body-1">
+                非常温柔的房子，下午三四点阳光照在亚麻窗帘上特别治愈。楼栋隔音也很好，一个人独居觉得很安心，客厅那面大镜子每天出门整理穿搭很方便。
+              </p>
+              <div class="review-followup hidden-followup" id="rev-follow-1">
+                <span class="followup-tag">2023.05.12 03:41 补充记录</span>
+                <p>衣柜最里面多了一件湿透的灰色长风衣，不是我的。今天我问楼下保安，他说这栋楼 1104 室的衣柜后面原本封着一条检修井。</p>
+              </div>
+            </article>
+
+            <!-- Review 2 -->
+            <article class="review-card" id="review-2">
+              <div class="review-head">
+                <div class="reviewer-avatar">陆</div>
+                <div class="reviewer-info">
+                  <div class="reviewer-name">陆辰 <span class="stay-badge" id="stay-2">2024.09 入住 · 已退租</span></div>
+                  <div class="reviewer-meta">建筑摄影师 · 长租一年</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-body" id="rev-body-2">
+                户型比照片上还舒服，房东林女士沟通非常耐心。晚上整层楼都很安静，非常适合在家修图和工作。
+              </p>
+              <div class="review-followup hidden-followup" id="rev-follow-2">
+                <span class="followup-tag">2024.10.03 02:58 补充记录</span>
+                <p>如果你现在正在网页上看这套房子，请马上关掉它。我在看房页面停留了太久，玄关的感应灯自己亮了。地板上有赤脚的水印，一步一步朝我走过来。</p>
+              </div>
+            </article>
+
+            <!-- Review 3 -->
+            <article class="review-card" id="review-3">
+              <div class="review-head">
+                <div class="reviewer-avatar">许</div>
+                <div class="reviewer-info">
+                  <div class="reviewer-name">许念安 <span class="stay-badge" id="stay-3">2025.11 入住 · 已退租</span></div>
+                  <div class="reviewer-meta">出版编辑 · 长租半年</div>
+                </div>
+                <div class="review-stars" id="rev-stars-3">★★★★★</div>
+              </div>
+              <p class="review-body" id="rev-body-3">
+                软装审美完全长在心坎上！主卧的床品很软，几乎每天都能一觉睡到天亮。管家小陈服务也很及时。
+              </p>
+              <div class="review-followup hidden-followup" id="rev-follow-3">
+                <span class="followup-tag">2025.11.19 03:14 补充记录</span>
+                <p>镜子里的我比我晚眨眼了半秒。我把门反锁了，但敲门声是从衣柜里面传出来的。不要看猫眼。不要给它开门。</p>
+              </div>
+            </article>
+
+            <!-- Review 4: The Viewer's Own Automatic Registration (Revealed at Stage 3) -->
+            <article class="review-card review-you hidden-followup" id="review-you">
+              <div class="review-head">
+                <div class="reviewer-avatar avatar-you">你</div>
+                <div class="reviewer-info">
+                  <div class="reviewer-name"><span id="rev-you-name">当前访客 #1104</span> <span class="stay-badge badge-cursed" id="stay-you">刚刚自动签约 · 不可退租</span></div>
+                  <div class="reviewer-meta" id="rev-you-meta">终端已核验 · 门锁已为您留缝</div>
+                </div>
+                <div class="review-stars">● ● ●</div>
+              </div>
+              <p class="review-body" id="rev-you-body">
+                正在静静浏览 1104 室。钥匙已放置在您的身侧，无需搬运行李。今晚过后，这里会更加安静。
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sticky Column: Booking & Landlord Card -->
+      <aside class="sidebar-column">
+        <div class="booking-card" id="booking-card">
+          <div class="price-row">
+            <div>
+              <span class="price-amount" id="price-amount">¥ 4,800</span>
+              <span class="price-unit" id="price-unit">/ 月</span>
+            </div>
+            <span class="price-terms" id="price-terms">押一付三 · 无中介费</span>
+          </div>
+
+          <div class="landlord-strip">
+            <div class="landlord-avatar" id="landlord-avatar" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="24" fill="currentColor" fill-opacity="0.08" />
+                <circle cx="24" cy="18" r="7" fill="currentColor" fill-opacity="0.45" />
+                <path d="M11 40c2-7 7.5-11 13-11s11 4 13 11" fill="currentColor" fill-opacity="0.45" />
+                <!-- Hollow eyes that appear only at Stage 3+ -->
+                <circle class="landlord-eye" cx="21.5" cy="17.5" r="1.1" fill="#F5F3EF" opacity="0" />
+                <circle class="landlord-eye" cx="26.5" cy="17.5" r="1.1" fill="#F5F3EF" opacity="0" />
+              </svg>
+            </div>
+            <div class="landlord-info">
+              <div class="landlord-name" id="landlord-name">林女士 · 业主直租</div>
+              <div class="landlord-status" id="landlord-status">实名认证 · 平均 3 分钟内回复</div>
+            </div>
+          </div>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-field">
+              <label for="visit-date" id="label-date">预约看房日期</label>
+              <input type="date" id="visit-date" name="date" />
+            </div>
+
+            <div class="form-field">
+              <label for="visit-slot" id="label-slot">看房时段</label>
+              <select id="visit-slot" name="slot">
+                <option value="10:30">10:30 — 11:30（上午采光）</option>
+                <option value="14:30" selected>14:30 — 15:30（午后最佳光影）</option>
+                <option value="17:00">17:00 — 18:00（傍晚静谧时段）</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="visitor-name" id="label-name">您的称呼</label>
+              <input type="text" id="visitor-name" name="name" placeholder="例如：陈先生 / 林小姐" maxlength="24" autocomplete="off" />
+            </div>
+
+            <button type="submit" id="book-submit-btn" class="primary-btn">预约免费线下看房</button>
+            <button type="button" id="peephole-trigger-btn" class="secondary-danger-btn hidden-btn">
+              通过 1104 室猫眼查看门外
+            </button>
+          </form>
+
+          <p class="booking-footnote" id="booking-footnote">
+            栖隅承诺 100% 真实房源，看房全程免费，管家一对一陪同。
+          </p>
+
+          <!-- Subtle real-time dwell / anomaly card that surfaces quietly in Stage 2+ -->
+          <div class="dwell-telemetry hidden-telemetry" id="dwell-telemetry">
+            <div class="telemetry-row">
+              <span>室内连接时长</span>
+              <span class="mono" id="tel-time">00:00</span>
+            </div>
+            <div class="telemetry-row">
+              <span>1104 室门锁状态</span>
+              <span class="mono" id="tel-lock">已闭合</span>
+            </div>
+            <div class="telemetry-row">
+              <span>与您的距离</span>
+              <span class="mono" id="tel-dist">12.4 m</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Floating Concierge Chat Widget -->
+  <div class="chat-launcher-wrap" id="chat-launcher-wrap">
+    <button id="chat-toggle-btn" class="chat-toggle-btn" type="button" aria-label="打开在线管家对话框">
+      <span class="chat-avatar-dot" id="chat-avatar-dot"></span>
+      <span id="chat-btn-label">在线管家 · 小陈</span>
+      <span class="chat-unread hidden" id="chat-unread">1</span>
+    </button>
+  </div>
+
+  <aside class="chat-drawer closed" id="chat-drawer" aria-label="在线管家对话">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-agent-name" id="chat-agent-name">栖隅管家 · 小陈</div>
+        <div class="chat-agent-status" id="chat-agent-status">在线 · 翠微里片区专属顾问</div>
+      </div>
+      <button id="chat-close-btn" class="chat-close" type="button" aria-label="收起对话">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-quick-replies" id="chat-quick-replies"></div>
+    <form class="chat-input-form" id="chat-input-form">
+      <input type="text" id="chat-input" placeholder="输入您想了解的房源问题..." autocomplete="off" />
+      <button type="submit" id="chat-send-btn">发送</button>
+    </form>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Climax Door Peephole Modal -->
+  <div id="peephole-modal" class="peephole-modal" aria-hidden="true">
+    <div class="peephole-backdrop"></div>
+    <div class="peephole-stage">
+      <div class="peephole-header">
+        <span class="mono" id="peephole-unit">UNIT 1104 · 防盗门猫眼视角</span>
+        <span class="mono" id="peephole-clock">03:04:11</span>
+      </div>
+
+      <div class="peephole-lens-frame" id="peephole-lens-frame">
+        <div class="peephole-brass-ring"></div>
+        <div class="peephole-glass" id="peephole-glass">
+          <img id="peephole-hall-img" class="peephole-img" src="assets/hallway-creepy.jpg" alt="门外走廊" />
+          <img id="peephole-entity-img" class="peephole-img peephole-entity" src="assets/peephole-entity.jpg" alt="" />
+          <div class="peephole-optical-distortion"></div>
+          <div class="peephole-blackout" id="peephole-blackout"></div>
+        </div>
+      </div>
+
+      <p class="peephole-caption" id="peephole-caption">门外走廊的感应灯亮了。有人正站在 1104 室门前。</p>
+
+      <div class="peephole-actions" id="peephole-actions">
+        <button id="peephole-lean-btn" class="peep-btn peep-primary" type="button">凑近猫眼看清</button>
+        <button id="peephole-lock-btn" class="peep-btn peep-secondary" type="button">用力反锁门栓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Climax Fullscreen Cut / Scare Flash -->
+  <div id="climax-scare" class="climax-scare" aria-hidden="true">
+    <img src="assets/peephole-entity.jpg" alt="" class="scare-img" />
+    <div class="scare-caption" id="scare-caption">我看见你了</div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">栖隅居住科技 QIYU LIVING</span>
+        <span class="footer-note" id="footer-note">© 2026 栖隅 · 沪ICP备11040404号 · 城市高品质居住空间</span>
+      </div>
+      <div class="footer-right">
+        <button id="replay-btn" class="footer-link hidden-btn" type="button">重新看房</button>
+        <button id="secret-dev-toggle" class="footer-version" type="button" title="体验控制">v1.1.04</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discreet Experience Control Drawer (Hidden unless user clicks tiny v1.1.04 in footer) -->
+  <div id="dev-panel" class="dev-panel hidden">
+    <div class="dev-panel-head">
+      <span>沉浸体验控制（调试/预览）</span>
+      <button id="dev-close" type="button">×</button>
+    </div>
+    <div class="dev-panel-body">
+      <div class="dev-row">
+        <span>当前恐惧指数：<strong id="dev-dread-val">0%</strong> (阶段 <strong id="dev-stage-val">0</strong>)</span>
+      </div>
+      <div class="dev-btns">
+        <button type="button" data-jump="0">阶段0 岁月静好</button>
+        <button type="button" data-jump="24">阶段1 细微违和</button>
+        <button type="button" data-jump="48">阶段2 空间异化</button>
+        <button type="button" data-jump="74">阶段3 认知崩塌</button>
+        <button type="button" data-jump="92">阶段4 猫眼终局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
